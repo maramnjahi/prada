@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Admin - Gestion des Commandes - Parfum Luxe</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="apple-touch-icon" href="assets/img/apple-icon.png">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.ico">
+
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/templatemo.css">
+    <link rel="stylesheet" href="assets/css/custom.css">
+
+    <!-- Load fonts style after rendering the layout styles -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;200;300;400;500;700;900&display=swap">
+    <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+    <style>
+        body {
+            background-color: #f5f5f5;
+        }
+        .admin-container {
+            margin-top: 20px;
+        }
+        .order-card {
+            background: white;
+            border-left: 4px solid #28a745;
+            margin-bottom: 20px;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .order-card.pending {
+            border-left-color: #ffc107;
+        }
+        .order-card.completed {
+            border-left-color: #28a745;
+        }
+        .order-card.cancelled {
+            border-left-color: #dc3545;
+        }
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        .order-number {
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .order-status {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .status-pending {
+            background-color: #ffc107;
+            color: white;
+        }
+        .status-completed {
+            background-color: #28a745;
+            color: white;
+        }
+        .status-cancelled {
+            background-color: #dc3545;
+            color: white;
+        }
+        .order-details {
+            margin: 15px 0;
+        }
+        .order-details p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        .order-items-table {
+            width: 100%;
+            margin: 15px 0;
+            border-collapse: collapse;
+        }
+        .order-items-table th,
+        .order-items-table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+        .order-items-table th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+        }
+        .filter-section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #28a745;
+        }
+        .stat-label {
+            color: #666;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-light shadow">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a class="navbar-brand text-success logo h1 align-self-center" href="index.html">
+                Parfum Luxe - Admin
+            </a>
+            <div class="navbar align-self-center d-flex">
+                <a class="nav-link" href="index.html">← Retour au Shop</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Content -->
+    <div class="container admin-container">
+        <h1 class="mb-4">Gestion des Commandes</h1>
+
+        <!-- Statistics -->
+        <div class="stats-grid" id="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="total-orders">0</div>
+                <div class="stat-label">Total Commandes</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="pending-orders">0</div>
+                <div class="stat-label">En Attente</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="completed-orders">0</div>
+                <div class="stat-label">Complétées</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="total-revenue">0€</div>
+                <div class="stat-label">Revenu Total</div>
+            </div>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <div class="row align-items-end">
+                <div class="col-md-6">
+                    <label for="statusFilter" class="form-label">Filtrer par Statut:</label>
+                    <select class="form-control" id="statusFilter" onchange="filterOrders()">
+                        <option value="">Tous les statuts</option>
+                        <option value="pending">En Attente</option>
+                        <option value="completed">Complétée</option>
+                        <option value="cancelled">Annulée</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label for="searchEmail" class="form-label">Chercher par Email:</label>
+                    <input type="text" class="form-control" id="searchEmail" placeholder="exemple@email.com" onkeyup="searchOrders()">
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders List -->
+        <div id="orders-container">
+            <!-- Orders will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Start Footer -->
+    <footer class="bg-dark mt-5" id="tempaltemo_footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 pt-5 pb-5">
+                    <p class="text-light text-center">
+                        Copyright &copy; 2025 Parfum Luxe | Gestion Administrative
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/jquery-1.11.0.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // API endpoints
+        const ORDERS_API = 'api/orders.php';
+        let allOrders = [];
+
+        // Load orders on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadOrders();
+        });
+
+        // Load all orders
+        function loadOrders() {
+            fetch(ORDERS_API + '?action=list')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        allOrders = data.orders;
+                        displayOrders(allOrders);
+                        updateStatistics(allOrders);
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+        }
+
+        // Display orders
+        function displayOrders(orders) {
+            const container = document.getElementById('orders-container');
+            
+            if (orders.length === 0) {
+                container.innerHTML = '<div class="alert alert-info">Aucune commande trouvée.</div>';
+                return;
+            }
+
+            container.innerHTML = '';
+            
+            orders.forEach(order => {
+                const orderHTML = createOrderCard(order);
+                container.innerHTML += orderHTML;
+            });
+        }
+
+        // Create order card HTML
+        function createOrderCard(order) {
+            const statusClass = `status-${order.status}`;
+            const orderDate = new Date(order.created_at).toLocaleDateString('fr-FR');
+            
+            return `
+                <div class="order-card ${order.status}">
+                    <div class="order-header">
+                        <div class="order-number">Commande #${order.id}</div>
+                        <div class="order-status ${statusClass}">${getStatusLabel(order.status)}</div>
+                    </div>
+                    
+                    <div class="order-details">
+                        <p><strong>Client:</strong> ${order.first_name} ${order.last_name}</p>
+                        <p><strong>Email:</strong> <a href="mailto:${order.email}">${order.email}</a></p>
+                        <p><strong>Téléphone:</strong> ${order.phone}</p>
+                        <p><strong>Adresse:</strong> ${order.address}, ${order.postal_code} ${order.city}, ${order.country}</p>
+                        <p><strong>Livraison:</strong> ${getShippingLabel(order.shipping_method)}</p>
+                        <p><strong>Date:</strong> ${orderDate}</p>
+                        <p><strong>Notes:</strong> ${order.notes || 'Aucune'}</p>
+                    </div>
+                    
+                    <table class="order-items-table">
+                        <thead>
+                            <tr>
+                                <th>Produit</th>
+                                <th>Prix</th>
+                                <th>Quantité</th>
+                                <th>Sous-total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="items-${order.id}">
+                            <!-- Items will be loaded here -->
+                        </tbody>
+                    </table>
+                    
+                    <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee;">
+                        <p style="text-align: right; margin: 5px 0;"><strong>Sous-total:</strong> ${parseFloat(order.order_total).toFixed(2)}€</p>
+                        <p style="text-align: right; margin: 5px 0;"><strong>Frais de Livraison:</strong> ${parseFloat(order.shipping_cost).toFixed(2)}€</p>
+                        <p style="text-align: right; margin: 5px 0; font-size: 16px; color: #28a745;"><strong>Total:</strong> ${parseFloat(order.total_price).toFixed(2)}€</p>
+                    </div>
+                    
+                    <div style="margin-top: 15px;">
+                        <label for="status-${order.id}" class="form-label">Changer le statut:</label>
+                        <div class="action-buttons">
+                            <select class="form-control form-control-sm" id="status-${order.id}" style="max-width: 200px;">
+                                <option value="pending" ${order.status === 'pending' ? 'selected' : ''}>En Attente</option>
+                                <option value="completed" ${order.status === 'completed' ? 'selected' : ''}>Complétée</option>
+                                <option value="cancelled" ${order.status === 'cancelled' ? 'selected' : ''}>Annulée</option>
+                            </select>
+                            <button class="btn btn-sm btn-success" onclick="updateOrderStatus(${order.id})">Mettre à jour</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Get status label
+        function getStatusLabel(status) {
+            const labels = {
+                'pending': 'En Attente',
+                'completed': 'Complétée',
+                'cancelled': 'Annulée'
+            };
+            return labels[status] || status;
+        }
+
+        // Get shipping label
+        function getShippingLabel(method) {
+            const labels = {
+                'standard': 'Standard (5-7 jours)',
+                'express': 'Express (2-3 jours)',
+                'overnight': 'Livraison 24h'
+            };
+            return labels[method] || method;
+        }
+
+        // Update order status
+        function updateOrderStatus(orderId) {
+            const statusSelect = document.getElementById(`status-${orderId}`);
+            const newStatus = statusSelect.value;
+
+            fetch(ORDERS_API + '?action=update', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    order_id: orderId,
+                    status: newStatus
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Statut mis à jour avec succès!');
+                    loadOrders();
+                } else {
+                    alert('Erreur: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Une erreur est survenue');
+            });
+        }
+
+        // Get order items from database
+        function loadOrderItems(orderId) {
+            fetch(ORDERS_API + '?action=get&id=' + orderId)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success && data.order.items) {
+                        const itemsContainer = document.getElementById(`items-${orderId}`);
+                        let itemsHTML = '';
+                        
+                        data.order.items.forEach(item => {
+                            itemsHTML += `
+                                <tr>
+                                    <td>${item.product_name}</td>
+                                    <td>${parseFloat(item.product_price).toFixed(2)}€</td>
+                                    <td>${item.quantity}</td>
+                                    <td>${parseFloat(item.subtotal).toFixed(2)}€</td>
+                                </tr>
+                            `;
+                        });
+                        
+                        itemsContainer.innerHTML = itemsHTML;
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+        }
+
+        // Filter orders by status
+        function filterOrders() {
+            const status = document.getElementById('statusFilter').value;
+            const email = document.getElementById('searchEmail').value;
+            
+            let filtered = allOrders;
+            
+            if (status) {
+                filtered = filtered.filter(order => order.status === status);
+            }
+            
+            if (email) {
+                filtered = filtered.filter(order => 
+                    order.email.toLowerCase().includes(email.toLowerCase())
+                );
+            }
+            
+            displayOrders(filtered);
+        }
+
+        // Search orders by email
+        function searchOrders() {
+            filterOrders();
+        }
+
+        // Update statistics
+        function updateStatistics(orders) {
+            let totalOrders = orders.length;
+            let pendingOrders = orders.filter(o => o.status === 'pending').length;
+            let completedOrders = orders.filter(o => o.status === 'completed').length;
+            let totalRevenue = orders.reduce((sum, o) => sum + parseFloat(o.total_price), 0);
+            
+            document.getElementById('total-orders').textContent = totalOrders;
+            document.getElementById('pending-orders').textContent = pendingOrders;
+            document.getElementById('completed-orders').textContent = completedOrders;
+            document.getElementById('total-revenue').textContent = totalRevenue.toFixed(2) + '€';
+            
+            // Load items for all orders
+            orders.forEach(order => {
+                loadOrderItems(order.id);
+            });
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prada Paradoxe | Parfum Luxe - Essence Luxe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid #e9e9e9;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: #d4af37;
+            text-decoration: none;
+            letter-spacing: 3px;
+        }
+
+        .header-search {
+            flex: 1;
+            margin: 0 40px;
+            position: relative;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: #f5f5f5;
+            border-radius: 25px;
+            padding: 10px 20px;
+            border: 1px solid #e9e9e9;
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            background: none;
+            outline: none;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .search-box input::placeholder {
+            color: #999;
+        }
+
+        .search-box button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            color: #999;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .header-right a {
+            font-size: 13px;
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .header-right a:hover {
+            color: #d4af37;
+        }
+
+        .cart-btn {
+            font-size: 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .cart-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #d4af37;
+            color: #000;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .header-nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 40px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .header-nav a {
+            padding: 15px 0;
+            font-size: 13px;
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .header-nav a:hover,
+        .header-nav a.active {
+            color: #d4af37;
+            border-bottom-color: #d4af37;
+        }
+
+        /* ===== BREADCRUMB ===== */
+        .breadcrumb {
+            background: #f9f9f9;
+            padding: 12px 20px;
+            font-size: 13px;
+            color: #999;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb a {
+            color: #d4af37;
+            text-decoration: none;
+            margin: 0 5px;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* ===== PRODUCT GRID ===== */
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+
+        /* ===== GALLERY ===== */
+        .gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .main-image {
+            width: 100%;
+            aspect-ratio: 3/4;
+            background: #f8f8f8;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ===== PRODUCT DETAILS ===== */
+        .product-details {
+            padding: 20px 0;
+        }
+
+        .product-details h1 {
+            font-size: 36px;
+            font-weight: 300;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .product-type {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        #price {
+            font-size: 32px;
+            font-weight: 600;
+            color: #d4af37;
+            margin-bottom: 30px;
+        }
+
+        .product-description {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        /* ===== SIZE SELECTION ===== */
+        .size-selection {
+            margin-bottom: 40px;
+        }
+
+        .size-selection label {
+            display: block;
+            margin-bottom: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .size-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .size-option {
+            padding: 15px;
+            border: 2px solid #e9e9e9;
+            border-radius: 4px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #fff;
+        }
+
+        .size-option:hover {
+            border-color: #d4af37;
+        }
+
+        .size-option.selected {
+            background: #000;
+            color: #fff;
+            border-color: #000;
+        }
+
+        .size-option span {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .size-option small {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .size-option.selected small {
+            color: #d4af37;
+        }
+
+        /* ===== BUTTONS ===== */
+        .actions {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            padding: 16px 40px;
+            background: #000;
+            color: #fff;
+            border: 2px solid #000;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: #d4af37;
+            border-color: #d4af37;
+            color: #000;
+        }
+
+        .btn-wishlist {
+            background: #fff;
+            color: #000;
+            border: 2px solid #e9e9e9;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+        }
+
+        .btn-wishlist:hover {
+            border-color: #d4af37;
+            background: #f9f9f9;
+        }
+
+        /* ===== INFO BOXES ===== */
+        .info-boxes {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            padding-top: 40px;
+            border-top: 1px solid #e9e9e9;
+        }
+
+        .info-box {
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 4px;
+        }
+
+        .info-box h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-box p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* ===== TABS ===== */
+        .tabs {
+            display: flex;
+            gap: 30px;
+            margin: 80px 0 40px;
+            border-bottom: 1px solid #e9e9e9;
+        }
+
+        .tab {
+            padding: 15px 0 15px 0;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: #999;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tab:hover {
+            color: #333;
+        }
+
+        .tab.active {
+            color: #000;
+            border-bottom-color: #d4af37;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 40px 0;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .tab-content h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            margin-top: 30px;
+        }
+
+        .tab-content h3:first-child {
+            margin-top: 0;
+        }
+
+        .tab-content p {
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .tab-content ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        .tab-content li {
+            margin-bottom: 10px;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #000;
+            color: #fff;
+            margin-top: 120px;
+            padding: 60px 20px 30px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-column a {
+            display: block;
+            color: #999;
+            text-decoration: none;
+            font-size: 13px;
+            margin-bottom: 12px;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: #d4af37;
+        }
+
+        /* ===== MESSAGE ===== */
+        #message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #d4af37;
+            color: #000;
+            padding: 15px 25px;
+            border-radius: 4px;
+            font-weight: 600;
+            z-index: 1000;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .size-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .info-boxes {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .header-search {
+                display: none;
+            }
+        }
+
+        /* ===== TOAST NOTIFICATION ===== */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #000;
+            color: #fff;
+            padding: 16px 24px;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            font-size: 14px;
+            font-weight: 500;
+            z-index: 1000;
+            animation: slideInRight 0.4s ease-out, slideOutRight 0.4s ease-in 2.6s forwards;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .toast.success {
+            background: #000;
+            border-left: 4px solid #d4af37;
+        }
+
+        .toast-icon {
+            font-size: 18px;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOutRight {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .toast {
+                bottom: 20px;
+                right: 20px;
+                left: 20px;
+                animation: slideInUp 0.4s ease-out, slideOutDown 0.4s ease-in 2.6s forwards;
+            }
+
+            @keyframes slideInUp {
+                from {
+                    transform: translateY(200px);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateY(0);
+                    opacity: 1;
+                }
+            }
+
+            @keyframes slideOutDown {
+                from {
+                    transform: translateY(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateY(200px);
+                    opacity: 0;
+                }
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-top">
+            <a href="index.html" class="logo">ESSENCE</a>
+            <div class="header-search">
+                <form class="search-box" onsubmit="handleSearch(event)">
+                    <input type="text" id="searchInput" placeholder="Rechercher...">
+                    <button type="submit">🔍</button>
+                </form>
+            </div>
+            <div class="header-right">
+                <a href="#" id="authLink" onclick="handleAuthClick(event)">Se connecter</a>
+                <button class="cart-btn" onclick="showCart()">
+                    🛒
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+        <div class="header-nav">
+            <a href="index.html">Accueil</a>
+            <a href="#produits" class="active">Parfums</a>
+            <a href="nouveautes.html" onclick="window.location='nouveautes.html'; return false;">Nouveautés</a>
+            <a href="marques.html" onclick="window.location='marques.html'; return false;">Marques</a>
+            <a href="promotions.html">Promotions</a>
+            <a href="magasins.html">Magasins & Services</a>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="index.html">Accueil</a> / <span>Prada Paradoxe</span>
+    </div>
+
+    <!-- Product Section -->
+    <div class="container">
+        <div class="product-grid">
+            <!-- Gallery -->
+            <div class="gallery">
+                <div class="main-image">
+                    <img id="main-image" src="assets/img/3614273760713_4_1660564197806.webp" alt="Prada Paradoxe">
+                </div>
+            </div>
+
+            <!-- Product Details -->
+            <div class="product-details">
+                <h1>Prada Paradoxe</h1>
+                <p class="product-type">Eau de Parfum Rechargeable</p>
+                <p id="price">280 TND</p>
+                <p class="product-description">
+                    Paradoxe est une Eau de Parfum florale ambrée révolutionnaire qui célèbre les paradoxes de la féminité. Notes de néroli, fleur d'oranger, pistache salée et santal.
+                </p>
+
+                <!-- Size Selection -->
+                <div class="size-selection">
+                    <label>Sélectionner la Contenance</label>
+                    <div class="size-options">
+                        <div class="size-option" onclick="selectSize(this, 50, 145)">
+                            <span>50ml</span>
+                            <small>145 TND</small>
+                        </div>
+                        <div class="size-option" onclick="selectSize(this, 75, 210)">
+                            <span>75ml</span>
+                            <small>210 TND</small>
+                        </div>
+                        <div class="size-option selected" onclick="selectSize(this, 100, 280)">
+                            <span>100ml</span>
+                            <small>280 TND</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="actions">
+                    <button class="btn" onclick="addToCart()">AJOUTER AU PANIER</button>
+                    <button class="btn btn-wishlist" onclick="addToWishlist()">♡</button>
+                </div>
+
+                <!-- Info Boxes -->
+                <div class="info-boxes">
+                    <div class="info-box">
+                        <h4>Flacon Rechargeable</h4>
+                        <p>Design écologique avec flacon rechargeable pour un luxe durable</p>
+                    </div>
+                    <div class="info-box">
+                        <h4>Tenue Prolongée</h4>
+                        <p>6-8 heures de tenue avec une projection exceptionnelle</p>
+                    </div>
+                    <div class="info-box">
+                        <h4>Livraison Offerte</h4>
+                        <p>Livraison standard offerte pour les commandes de plus de 150 TND</p>
+                    </div>
+                    <div class="info-box">
+                        <h4>Retours Faciles</h4>
+                        <p>14 jours pour retourner ou échanger votre produit</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div>
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab(event, 'description')">Description</button>
+                <button class="tab" onclick="switchTab(event, 'ingredients')">Ingrédients</button>
+                <button class="tab" onclick="switchTab(event, 'usage')">Mode d'Emploi</button>
+                <button class="tab" onclick="switchTab(event, 'shipping')">Livraison & Retours</button>
+            </div>
+
+            <!-- Description Tab -->
+            <div id="description" class="tab-content active">
+                <h3>Parfum Iconique Prada</h3>
+                <p>Paradoxe est une Eau de Parfum florale ambrée révolutionnaire qui célèbre les paradoxes de la féminité. Ce parfum signature explore les contradictions magnifiques et revendique la multi-dimensionnalité des femmes modernes.</p>
+                <p>Prada Paradoxe encapsule l'essence même de la maison Prada : questionner les conventions esthétiques et concevoir des idées nouvelles et avant-gardistes. Conçu par un collectif créatif de maîtres parfumeurs et des créateurs visionnaires, ce parfum réconcilie l'intemporalité avec l'avant-garde.</p>
+                
+                <h3>Notes Olfactives</h3>
+                <p><strong>Note de Tête:</strong> Extraction de bouton de Néroli - une avant-première pour Prada - qui capture la dimension florale, vive et fraîche de la fleur.</p>
+                <p><strong>Note de Cœur:</strong> AmbrofixTM, un ambre bioconverti, dérivé naturel de la canne à sucre, qui révèle une chaleur vibrante et sensuelle.</p>
+                <p><strong>Note de Base:</strong> SerenolideTM, une nouvelle molécule de musc révolutionnaire, renouvelable et l'une des plus diffusives au monde, offrant un sillage intense et enveloppant.</p>
+            </div>
+
+            <!-- Ingredients Tab -->
+            <div id="ingredients" class="tab-content">
+                <h3>Ingrédients Clés</h3>
+                <ul>
+                    <li><strong>Extraction de Néroli:</strong> Dimension florale et fraîcheur lumineuse</li>
+                    <li><strong>AmbrofixTM:</strong> Ambre bioconverti pour une chaleur vibrante</li>
+                    <li><strong>SerenolideTM:</strong> Molécule de musc révolutionnaire pour un sillage intense</li>
+                </ul>
+                <h3>Durabilité & Environnement</h3>
+                <p>Les flacons de Prada Paradoxe ont été conçus pour limiter leur poids et l'utilisation de verre. Les étuis sont certifiés FSC® MIX, garantissant un choix de papier et de carton plus durable. L'ensemble de la gamme est rechargeable, réduisant les matériaux d'emballage de 40% par rapport aux flacons séparés.</p>
+            </div>
+
+            <!-- Usage Tab -->
+            <div id="usage" class="tab-content">
+                <h3>Mode d'Application</h3>
+                <p>Appliquez sur les zones chaudes du corps où les points de pouls amplifient la projection du parfum. Les zones privilégiées incluent :</p>
+                <ul>
+                    <li>Le creux des poignets</li>
+                    <li>L'intérieur des coudes</li>
+                    <li>Le cou et le décolleté</li>
+                    <li>Derrière les oreilles</li>
+                </ul>
+                <h3>Conseils pour une Tenue Maximale</h3>
+                <p>Pour une tenue prolongée tout au long de la journée, appliquez également sur les cheveux ou les vêtements. La concentration en Eau de Parfum offre 6-8 heures de tenue avec une projection exceptionnelle.</p>
+            </div>
+
+            <!-- Shipping Tab -->
+            <div id="shipping" class="tab-content">
+                <h3>Livraison</h3>
+                <p><strong>Livraison Standard (5-7 jours):</strong> Gratuite pour les commandes de plus de 150 TND. Frais de port : 10 TND pour les commandes inférieures à 150 TND.</p>
+                <p><strong>Livraison Express (2-3 jours):</strong> 9,99 TND supplémentaires</p>
+                
+                <h3>Retours & Échanges</h3>
+                <p>Vous avez 14 jours à partir de la date de réception pour retourner ou échanger votre produit. Les articles doivent être dans leur état original avec l'emballage intact.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>Service Client</h4>
+                <a href="#">Aide & Support</a>
+                <a href="#">Contactez-nous</a>
+                <a href="#">Suivi de Commande</a>
+                <a href="#">Retours & Échanges</a>
+            </div>
+            <div class="footer-column">
+                <h4>À Propos</h4>
+                <a href="#">Qui Sommes-Nous</a>
+                <a href="#">Notre Histoire</a>
+                <a href="#">Nos Engagements</a>
+                <a href="#">Carrières</a>
+            </div>
+            <div class="footer-column">
+                <h4>Légal</h4>
+                <a href="#">Mentions Légales</a>
+                <a href="#">Conditions Générales</a>
+                <a href="#">Politique de Confidentialité</a>
+                <a href="#">Cookies</a>
+            </div>
+            <div class="footer-column">
+                <h4>Nous Suivre</h4>
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+                <a href="#">TikTok</a>
+                <a href="#">YouTube</a>
+            </div>
+        </div>
+        <div style="text-align: center; padding-top: 30px; border-top: 1px solid #333; font-size: 12px; color: #999;">
+            <p>&copy; 2025 Prada Parfums Tunisie. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Message Display -->
+    <div id="message"></div>
+
+    <script>
+        // Initialize on page load
+        window.addEventListener('load', () => {
+            // Check if cart is malformed (array instead of object) and fix it
+            const cartJSON = localStorage.getItem('cart');
+            if (cartJSON && cartJSON.startsWith('[')) {
+                console.log('⚠️ Detected malformed cart (array), converting to proper structure');
+                try {
+                    const cartArray = JSON.parse(cartJSON);
+                    const properCart = {
+                        items: cartArray,
+                        total: cartArray.reduce((sum, item) => sum + (item.price || 0), 0)
+                    };
+                    localStorage.setItem('cart', JSON.stringify(properCart));
+                    console.log('✓ Cart converted to proper structure');
+                } catch (e) {
+                    console.log('Could not convert cart, creating fresh');
+                    localStorage.setItem('cart', JSON.stringify({ items: [], total: 0 }));
+                    localStorage.setItem('cartCount', '0');
+                }
+            }
+            
+            const cartCount = localStorage.getItem('cartCount') || '0';
+            console.log('Page load - cartCount:', cartCount);
+            console.log('Cart data:', localStorage.getItem('cart'));
+            document.getElementById('cartCount').textContent = cartCount;
+            checkSession();
+            
+            // Select default size (100ml)
+            const sizeOptions = document.querySelectorAll('.size-option');
+            if (sizeOptions.length > 2) {
+                sizeOptions[2].classList.add('selected');
+                document.getElementById('price').textContent = '280 TND';
+            }
+        });
+
+        // Check session and update display
+        function checkSession() {
+            const user = JSON.parse(localStorage.getItem('user') || 'null');
+            const authLink = document.getElementById('authLink');
+            if (user && user.loggedIn) {
+                authLink.textContent = 'Mon Compte';
+                authLink.href = 'account.html';
+            } else {
+                authLink.textContent = 'Se connecter';
+                authLink.href = 'login.html';
+            }
+        }
+
+        // Update auth link based on login status
+        function updateAuthLink() {
+            const user = JSON.parse(localStorage.getItem('user') || 'null');
+            const authLink = document.getElementById('authLink');
+            
+            if (user && user.loggedIn) {
+                authLink.textContent = '👤 ' + (user.firstName || 'Mon Compte');
+                authLink.href = 'account.html';
+            } else if (user && user.email) {
+                authLink.textContent = '👤 Mon Compte';
+                authLink.href = 'account.html';
+            } else {
+                authLink.textContent = 'Se connecter';
+                authLink.href = 'login.html';
+            }
+        }
+        function selectSize(element, ml, price) {
+            document.querySelectorAll('.size-option').forEach(e => e.classList.remove('selected'));
+            element.classList.add('selected');
+            document.getElementById('price').textContent = price + ' TND';
+        }
+
+        // Add to cart
+        function addToCart() {
+            try {
+                const selectedSize = document.querySelector('.size-option.selected');
+                if (!selectedSize) {
+                    showMessage('⚠️ Veuillez sélectionner une taille');
+                    return;
+                }
+                
+                const price = document.getElementById('price').textContent;
+                const priceValue = parseInt(price.replace(' TND', ''));
+
+                // Get cart object from localStorage - ensure it's valid
+                let cartData;
+                const cartJSON = localStorage.getItem('cart');
+                console.log('=== ADD TO CART ===');
+                console.log('Current cart JSON:', cartJSON);
+                
+                if (cartJSON) {
+                    try {
+                        cartData = JSON.parse(cartJSON);
+                        console.log('Parsed cart data:', cartData);
+                    } catch (e) {
+                        console.log('Parse error, creating new cart');
+                        cartData = { items: [], total: 0 };
+                    }
+                } else {
+                    console.log('No cart found, creating new');
+                    cartData = { items: [], total: 0 };
+                }
+                
+                // Ensure items array exists
+                if (!cartData.items) {
+                    cartData.items = [];
+                }
+                if (!cartData.total) {
+                    cartData.total = 0;
+                }
+
+                // Add item to cart
+                const cartItem = {
+                    name: 'Prada Paradoxe',
+                    size: selectedSize.querySelector('span').textContent,
+                    price: priceValue,
+                    currency: 'TND',
+                    quantity: 1,
+                    type: 'Eau de Parfum Rechargeable'
+                };
+
+                cartData.items.push(cartItem);
+                cartData.total += priceValue;
+                
+                // IMPORTANT: Save as object with items property, not as array
+                const cartToSave = {
+                    items: cartData.items,
+                    total: cartData.total
+                };
+                
+                const newCartJSON = JSON.stringify(cartToSave);
+                localStorage.setItem('cart', newCartJSON);
+                
+                console.log('✓ Cart saved to localStorage');
+                console.log('Saved data:', newCartJSON);
+                console.log('Verify read back:', localStorage.getItem('cart'));
+
+                // Update cart count
+                let cartCount = parseInt(localStorage.getItem('cartCount') || '0');
+                cartCount++;
+                localStorage.setItem('cartCount', cartCount.toString());
+                console.log('✓ Cart count updated to:', cartCount);
+                console.log('Verify count:', localStorage.getItem('cartCount'));
+                
+                document.getElementById('cartCount').textContent = cartCount;
+                
+                // Show toast notification instead of dialog
+                showToast('✓ Produit ajouté au panier');
+            } catch (error) {
+                console.error('ERROR in addToCart:', error);
+                showMessage('❌ Erreur: ' + error.message);
+            }
+        }
+
+        // Toast notification function
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast success';
+            toast.innerHTML = `<span class="toast-icon">✓</span><span>${message}</span>`;
+            document.body.appendChild(toast);
+            
+            // Remove after animation (3 seconds)
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        // Add to wishlist
+        function addToWishlist() {
+            showMessage('♡ Ajouté aux favoris');
+        }
+
+        // Show message
+        function showMessage(msg) {
+            const msgEl = document.getElementById('message');
+            msgEl.textContent = msg;
+            msgEl.style.display = 'block';
+            setTimeout(() => {
+                msgEl.style.display = 'none';
+            }, 3000);
+        }
+
+        // Show cart
+        function showCart() {
+            const cartCount = parseInt(localStorage.getItem('cartCount') || '0');
+            if (cartCount > 0) {
+                window.location.href = '/prada/shipping.html';
+            } else {
+                showMessage('⚠️ Votre panier est vide');
+            }
+        }
+
+        // Handle search
+        function handleSearch(event) {
+            event.preventDefault();
+            const query = document.getElementById('searchInput').value;
+            if (query.toLowerCase().includes('prada') || query.toLowerCase().includes('paradoxe')) {
+                showToast('✓ Produit trouvé');
+                window.location.href = 'http://localhost/prada/product.html';
+            } else {
+                showToast('❌ Produit non trouvé. Essayez: "Prada"');
+            }
+        }
+
+        // Handle auth link
+        function handleAuthClick(event) {
+            event.preventDefault();
+            const user = JSON.parse(localStorage.getItem('user') || 'null');
+            if (user && user.loggedIn) {
+                window.location.href = 'account.html';
+            } else {
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Switch tabs
+        function switchTab(event, tabId) {
+            event.preventDefault();
+            
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+    </script>
+</body>
+</html>

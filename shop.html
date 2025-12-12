@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parfum Luxe - Shop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .navbar {
+            background-color: #2c3e50;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .navbar-brand {
+            font-size: 28px;
+            font-weight: bold;
+            color: #e74c3c !important;
+        }
+        .nav-link {
+            color: white !important;
+            margin: 0 15px;
+        }
+        .nav-link:hover {
+            color: #e74c3c !important;
+        }
+        .cart-icon {
+            color: white !important;
+            font-size: 20px;
+            position: relative;
+            cursor: pointer;
+            margin-left: 20px;
+            text-decoration: none;
+        }
+        .cart-count {
+            background-color: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .product-container {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+        .product-title {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .product-card {
+            background: white;
+            border: 1px solid #ecf0f1;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        .product-image-placeholder {
+            width: 200px;
+            height: 250px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .product-name {
+            color: #2c3e50;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        .product-description {
+            color: #7f8c8d;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+        .product-price {
+            color: #e74c3c;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        .rating {
+            color: #f39c12;
+            margin: 10px 0;
+            font-size: 16px;
+        }
+        .btn-add-cart {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 15px;
+            width: 100%;
+        }
+        .btn-add-cart:hover {
+            background-color: #c0392b;
+            color: white;
+        }
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #27ae60;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+        }
+        .notification.show {
+            display: block;
+        }
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 40px 0;
+            margin-top: 40px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">Parfum Luxe</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="shop.html">Shop</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+                <a href="cart.html" class="cart-icon">
+                    🛒
+                    <span class="cart-count" id="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Product Section -->
+    <div class="container">
+        <div class="product-container">
+            <h1 class="product-title">Our Exclusive Perfume</h1>
+            
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-placeholder">
+                            🌹 Parfum Luxe
+                        </div>
+                        <div class="product-name">Parfum Luxe Étoile</div>
+                        <div class="product-description">Eau de Parfum 100ml</div>
+                        <div class="rating">⭐⭐⭐⭐⭐ (4.8 / 5.0)</div>
+                        <div class="product-description">
+                            A luxurious and elegant fragrance with notes of rose, jasmine, and sandalwood. Perfect for any occasion.
+                        </div>
+                        <div class="product-price">€89.99</div>
+                        <button class="btn-add-cart" onclick="addToCart(event)">❤️ Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Parfum Luxe. All rights reserved.</p>
+            <p>Email: info@parfumluxe.com | Phone: +33 1 23 45 67 89</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/custom.js"></script>
+</body>
+</html>

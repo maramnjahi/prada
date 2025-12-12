@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Compte | Essence Luxe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid #e9e9e9;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: #d4af37;
+            text-decoration: none;
+            letter-spacing: 3px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .header-right a {
+            font-size: 13px;
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .header-right a:hover {
+            color: #d4af37;
+        }
+
+        .header-nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 40px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .header-nav a {
+            padding: 15px 0;
+            font-size: 13px;
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .header-nav a:hover {
+            color: #d4af37;
+            border-bottom-color: #d4af37;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .page-title {
+            font-size: 36px;
+            font-weight: 300;
+            margin-bottom: 40px;
+            color: #000;
+        }
+
+        .account-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 40px;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            height: fit-content;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #e9e9e9;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #d4af37;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: #000;
+        }
+
+        .user-email {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar-menu a {
+            display: block;
+            padding: 12px 15px;
+            color: #333;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: #f5f5f5;
+            color: #d4af37;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 12px;
+            background: #f5f5f5;
+            color: #d4af37;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            margin-top: 30px;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #e9e9e9;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: #000;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #000;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #d4af37;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background: #d4af37;
+            color: #000;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            background: #c99e2e;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212,175,55,0.3);
+        }
+
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #e9e9e9;
+        }
+
+        .order-card {
+            border: 1px solid #e9e9e9;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: box-shadow 0.3s;
+        }
+
+        .order-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .order-number {
+            font-weight: 600;
+            color: #000;
+        }
+
+        .order-status {
+            font-size: 12px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #d4f1d4;
+            color: #155724;
+            font-weight: 600;
+        }
+
+        .order-details {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .order-details p {
+            margin-bottom: 5px;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #000;
+            color: white;
+            padding: 50px 20px 30px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h4 {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+
+        .footer-column a {
+            color: #999;
+            text-decoration: none;
+            font-size: 12px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            font-size: 12px;
+            color: #999;
+        }
+
+        @media (max-width: 768px) {
+            .account-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-top">
+            <a href="http://localhost/prada/index.html" class="logo">ESSENCE</a>
+            <div class="header-right">
+                <a href="#">Magasins</a>
+                <button class="cart-btn" onclick="goToCart()" style="background: none; border: none; cursor: pointer; font-size: 20px;">
+                    🛒 <span id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+        <nav class="header-nav">
+            <a href="http://localhost/prada/index.html">Accueil</a>
+            <a href="#">Parfums</a>
+            <a href="nouveautes.html" onclick="window.location='nouveautes.html'; return false;">Nouveautés</a>
+            <a href="marques.html" onclick="window.location='marques.html'; return false;">Marques</a>
+            <a href="promotions.html">Promotions</a>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <h1 class="page-title">Mon Compte</h1>
+
+        <div class="account-layout">
+            <!-- SIDEBAR -->
+            <div class="sidebar">
+                <div class="user-info">
+                    <div class="user-avatar">👤</div>
+                    <div>
+                        <div class="user-name" id="userName">Utilisateur</div>
+                        <div class="user-email" id="userEmail">email@example.com</div>
+                    </div>
+                </div>
+
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="menu-link active" onclick="showSection('profile')">Profil</a></li>
+                    <li><a href="#" class="menu-link" onclick="showSection('orders')">Mes Commandes</a></li>
+                    <li><a href="#" class="menu-link" onclick="showSection('addresses')">Adresses</a></li>
+                    <li><a href="#" class="menu-link" onclick="showSection('password')">Mot de Passe</a></li>
+                    <li><a href="#" class="menu-link" onclick="showSection('notifications')">Notifications</a></li>
+                </ul>
+
+                <button class="logout-btn" onclick="logout()">Déconnexion</button>
+            </div>
+
+            <!-- MAIN CONTENT -->
+            <div class="main-content">
+                <!-- PROFILE SECTION -->
+                <div id="profile" class="section active">
+                    <h2 class="section-title">Informations Personnelles</h2>
+                    <div id="profileMessage" class="message"></div>
+
+                    <form onsubmit="saveProfile(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Prénom</label>
+                                <input type="text" id="firstName" value="">
+                            </div>
+                            <div class="form-group">
+                                <label>Nom</label>
+                                <input type="text" id="lastName" value="">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="email" readonly>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Téléphone</label>
+                                <input type="tel" id="phone" value="">
+                            </div>
+                            <div class="form-group">
+                                <label>Date de Naissance</label>
+                                <input type="date" id="birthDate" value="">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Bio</label>
+                            <textarea id="bio" rows="4"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn">Enregistrer</button>
+                    </form>
+                </div>
+
+                <!-- ORDERS SECTION -->
+                <div id="orders" class="section">
+                    <h2 class="section-title">Mes Commandes</h2>
+                    <div id="ordersList"></div>
+                </div>
+
+                <!-- ADDRESSES SECTION -->
+                <div id="addresses" class="section">
+                    <h2 class="section-title">Adresses</h2>
+                    <form onsubmit="saveAddress(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Adresse</label>
+                                <input type="text" id="address" value="">
+                            </div>
+                            <div class="form-group">
+                                <label>Ville</label>
+                                <input type="text" id="city" value="">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Code Postal</label>
+                                <input type="text" id="zipCode" value="">
+                            </div>
+                            <div class="form-group">
+                                <label>Pays</label>
+                                <input type="text" id="country" value="Tunisie">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn">Enregistrer l'Adresse</button>
+                    </form>
+                </div>
+
+                <!-- PASSWORD SECTION -->
+                <div id="password" class="section">
+                    <h2 class="section-title">Changer le Mot de Passe</h2>
+                    <div id="passwordMessage" class="message"></div>
+
+                    <form onsubmit="changePassword(event)">
+                        <div class="form-group">
+                            <label>Mot de Passe Actuel</label>
+                            <input type="password" id="currentPassword" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Nouveau Mot de Passe</label>
+                            <input type="password" id="newPassword" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Confirmer le Mot de Passe</label>
+                            <input type="password" id="confirmPassword" required>
+                        </div>
+
+                        <button type="submit" class="btn">Changer le Mot de Passe</button>
+                    </form>
+                </div>
+
+                <!-- NOTIFICATIONS SECTION -->
+                <div id="notifications" class="section">
+                    <h2 class="section-title">Préférences de Notifications</h2>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="emailNotif" checked> Email sur les nouveautés
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="emailPromo" checked> Email sur les promotions
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="emailOrder" checked> Notifications de commande
+                        </label>
+                    </div>
+
+                    <button class="btn" onclick="saveNotifications()">Enregistrer les Préférences</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>Service Client</h4>
+                <a href="#">Nous Contacter</a>
+                <a href="#">FAQ</a>
+                <a href="#">Livraison</a>
+                <a href="#">Retours</a>
+            </div>
+            <div class="footer-column">
+                <h4>À Propos</h4>
+                <a href="#">Qui Sommes-Nous</a>
+                <a href="#">Notre Histoire</a>
+                <a href="#">Blog</a>
+                <a href="#">Durabilité</a>
+            </div>
+            <div class="footer-column">
+                <h4>Légal</h4>
+                <a href="#">Conditions</a>
+                <a href="#">Confidentialité</a>
+                <a href="#">Cookies</a>
+            </div>
+            <div class="footer-column">
+                <h4>Nous Suivre</h4>
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+                <a href="#">TikTok</a>
+                <a href="#">YouTube</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Essence Luxe. Tous droits réservés. | Parfumerie Premium en Tunisie</p>
+        </div>
+    </footer>
+
+    <script>
+        function showSection(sectionId) {
+            event.preventDefault();
+            
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.menu-link').forEach(el => el.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function loadUserData() {
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            const userEmail = localStorage.getItem('userEmail') || 'user@example.com';
+            
+            document.getElementById('userName').textContent = user.firstName || 'Utilisateur';
+            document.getElementById('userEmail').textContent = userEmail;
+            document.getElementById('email').value = userEmail;
+            document.getElementById('firstName').value = user.firstName || '';
+            document.getElementById('lastName').value = user.lastName || '';
+
+            loadOrders();
+        }
+
+        function loadOrders() {
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            const ordersList = document.getElementById('ordersList');
+
+            if (!user.email) {
+                ordersList.innerHTML = '<p style="color: #999;">Connectez-vous pour voir vos commandes.</p>';
+                return;
+            }
+
+            // Fetch orders from database
+            fetch(`/prada/get_orders.php?email=${encodeURIComponent(user.email)}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success && data.orders.length > 0) {
+                        let html = '';
+                        data.orders.forEach(order => {
+                            const itemsHtml = order.items.map(item => 
+                                `<p style="font-size: 12px; color: #666; margin: 3px 0;">${item.product_name} (${item.size}) x${item.quantity} = ${item.price * item.quantity} TND</p>`
+                            ).join('');
+
+                            html += `
+                                <div class="order-card">
+                                    <div class="order-header">
+                                        <div>
+                                            <div class="order-number">Commande #CMD-${order.id}</div>
+                                            <div class="order-details" style="margin-top: 5px;">
+                                                <p>Date: ${new Date(order.date).toLocaleDateString('fr-FR')}</p>
+                                                <p>Total: ${order.total} TND</p>
+                                                <p style="font-size: 12px; color: #999; margin-top: 8px;">Livraison: ${order.shippingMethod}</p>
+                                                ${itemsHtml}
+                                            </div>
+                                        </div>
+                                        <span class="order-status">✓ Confirmée</span>
+                                    </div>
+                                </div>
+                            `;
+                        });
+                        ordersList.innerHTML = html;
+                    } else {
+                        ordersList.innerHTML = '<p style="color: #999;">Vous n\'avez pas encore de commandes.</p>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading orders:', error);
+                    ordersList.innerHTML = '<p style="color: #999;">Vous n\'avez pas encore de commandes.</p>';
+                });
+        }
+
+        function saveProfile(event) {
+            event.preventDefault();
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            
+            user.firstName = document.getElementById('firstName').value;
+            user.lastName = document.getElementById('lastName').value;
+            user.phone = document.getElementById('phone').value;
+            user.birthDate = document.getElementById('birthDate').value;
+            user.bio = document.getElementById('bio').value;
+
+            localStorage.setItem('user', JSON.stringify(user));
+            showMessage('profileMessage', '✓ Profil mis à jour avec succès', 'success');
+        }
+
+        function saveAddress(event) {
+            event.preventDefault();
+            const address = {
+                address: document.getElementById('address').value,
+                city: document.getElementById('city').value,
+                zipCode: document.getElementById('zipCode').value,
+                country: document.getElementById('country').value
+            };
+
+            localStorage.setItem('address', JSON.stringify(address));
+            showMessage('profileMessage', '✓ Adresse enregistrée', 'success');
+        }
+
+        function changePassword(event) {
+            event.preventDefault();
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (newPassword !== confirmPassword) {
+                showMessage('passwordMessage', '✗ Les mots de passe ne correspondent pas', 'error');
+                return;
+            }
+
+            showMessage('passwordMessage', '✓ Mot de passe changé avec succès', 'success');
+            document.getElementById('currentPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+        }
+
+        function saveNotifications() {
+            const prefs = {
+                emailNotif: document.getElementById('emailNotif').checked,
+                emailPromo: document.getElementById('emailPromo').checked,
+                emailOrder: document.getElementById('emailOrder').checked
+            };
+
+            localStorage.setItem('notifications', JSON.stringify(prefs));
+            showMessage('profileMessage', '✓ Préférences enregistrées', 'success');
+        }
+
+        function logout() {
+            if (confirm('Êtes-vous sûr de vouloir vous déconnecter?')) {
+                localStorage.removeItem('user');
+                localStorage.removeItem('userEmail');
+                window.location.href = 'http://localhost/prada/index.html';
+            }
+        }
+
+        function goToCart() {
+            alert('Fonctionnalité panier en cours de développement');
+        }
+
+        function showMessage(elementId, message, type) {
+            const msgEl = document.createElement('div');
+            msgEl.className = 'message ' + type;
+            msgEl.textContent = message;
+            document.querySelector('.main-content').insertBefore(msgEl, document.querySelector('.section'));
+            
+            setTimeout(() => {
+                msgEl.remove();
+            }, 3000);
+        }
+
+        // Load user data on page load
+        window.addEventListener('load', function() {
+            loadUserData();
+            let cartCount = localStorage.getItem('cartCount') || '0';
+            document.getElementById('cartCount').textContent = cartCount;
+        });
+    </script>
+</body>
+</html>

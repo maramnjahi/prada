@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nouveautés - ESSENCE Luxe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid #e9e9e9;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: #d4af37;
+            text-decoration: none;
+            letter-spacing: 3px;
+        }
+
+        .header-search {
+            flex: 1;
+            margin: 0 40px;
+            position: relative;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: #f5f5f5;
+            border-radius: 25px;
+            padding: 10px 20px;
+            border: 1px solid #e9e9e9;
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            background: none;
+            outline: none;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .search-box input::placeholder {
+            color: #999;
+        }
+
+        .search-box button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            color: #999;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .header-right a {
+            font-size: 13px;
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .header-right a:hover {
+            color: #d4af37;
+        }
+
+        .cart-icon {
+            position: relative;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: #d4af37;
+            color: #000;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 40px;
+            height: 50px;
+            align-items: center;
+            font-size: 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        nav a {
+            color: #000;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #d4af37;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .under-development {
+            background: linear-gradient(135deg, #f5f5f5 0%, #fafafa 100%);
+            padding: 80px 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .icon {
+            font-size: 80px;
+            margin-bottom: 30px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            color: #000;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .description {
+            font-size: 16px;
+            color: #999;
+            margin-bottom: 50px;
+            line-height: 1.8;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-back {
+            display: inline-block;
+            background: #000;
+            color: #fff;
+            padding: 14px 40px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-back:hover {
+            background: #d4af37;
+            color: #000;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            color: #fff;
+            padding: 60px 20px 30px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h5 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #d4af37;
+        }
+
+        .footer-column a,
+        .footer-column p {
+            font-size: 13px;
+            color: #999;
+            text-decoration: none;
+            margin-bottom: 10px;
+            display: block;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: #d4af37;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .header-search {
+                display: none;
+            }
+
+            nav {
+                gap: 20px;
+                font-size: 10px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .icon {
+                font-size: 60px;
+            }
+
+            .container {
+                padding: 40px 20px;
+            }
+
+            .under-development {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-top">
+            <a href="index.html" class="logo">ESSENCE</a>
+            <div class="header-search">
+                <form class="search-box" onsubmit="handleSearch(event)">
+                    <input type="text" id="searchInput" placeholder="Rechercher...">
+                    <button type="submit">🔍</button>
+                </form>
+            </div>
+            <div class="header-right">
+                <a href="#" id="authLink" onclick="handleAuthClick(event)">Se connecter</a>
+                <a href="shipping.html" class="cart-icon">
+                    🛒
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+            </div>
+        </div>
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="#">Parfums</a>
+            <a href="nouveautes.html" class="active">Nouveautés</a>
+            <a href="marques.html">Marques</a>
+            <a href="promotions.html">Promotions</a>
+            <a href="magasins.html">Magasins & Services</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="under-development">
+            <div class="icon">✨</div>
+            <h1>Nouveautés</h1>
+            <p class="subtitle">En cours de développement</p>
+            <p class="description">
+                Découvrez bientôt nos dernières collections et nouveaux parfums exclusifs. Soyez parmi les premiers à essayer nos créations les plus récentes!
+            </p>
+            <a href="index.html" class="btn-back">Retour à l'accueil</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h5>Service Client</h5>
+                <a href="#">Nous Contacter</a>
+                <a href="#">FAQ</a>
+                <a href="#">Livraison</a>
+                <a href="#">Retours</a>
+            </div>
+            <div class="footer-column">
+                <h5>À Propos</h5>
+                <a href="#">Qui Sommes-Nous</a>
+                <a href="#">Notre Histoire</a>
+                <a href="#">Blog</a>
+                <a href="#">Durabilité</a>
+            </div>
+            <div class="footer-column">
+                <h5>Légal</h5>
+                <a href="#">Conditions d'utilisation</a>
+                <a href="#">Politique de Confidentialité</a>
+                <a href="#">Cookies</a>
+            </div>
+            <div class="footer-column">
+                <h5>Nous Suivre</h5>
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+                <a href="#">TikTok</a>
+                <a href="#">YouTube</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ESSENCE Luxe. Tous droits réservés. | Parfumerie Premium en Tunisie</p>
+        </div>
+    </footer>
+
+    <script>
+        // Update cart count on load
+        document.addEventListener('DOMContentLoaded', function() {
+            let cartCount = localStorage.getItem('cartCount') || '0';
+            document.getElementById('cartCount').textContent = cartCount;
+            updateAuthLink();
+        });
+
+        // Handle search
+        function handleSearch(event) {
+            event.preventDefault();
+            const query = document.getElementById('searchInput').value;
+            if (query.toLowerCase().includes('prada') || query.toLowerCase().includes('paradoxe')) {
+                window.location.href = 'http://localhost/prada/product.html';
+            } else {
+                alert('Produit non trouvé. Essayez: "Prada Paradoxe"');
+            }
+        }
+
+        // Handle auth link
+        function handleAuthClick(event) {
+            event.preventDefault();
+            const user = JSON.parse(localStorage.getItem('user') || 'null');
+            if (user && user.loggedIn) {
+                window.location.href = 'account.html';
+            } else {
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Update auth link based on login status
+        function updateAuthLink() {
+            const user = JSON.parse(localStorage.getItem('user') || 'null');
+            const authLink = document.getElementById('authLink');
+            
+            if (user && user.loggedIn) {
+                authLink.textContent = '👤 ' + (user.firstName || 'Mon Compte');
+                authLink.href = 'account.html';
+            } else if (user && user.email) {
+                authLink.textContent = '👤 Mon Compte';
+                authLink.href = 'account.html';
+            } else {
+                authLink.textContent = 'Se connecter';
+                authLink.href = 'login.html';
+            }
+        }
+    </script>
+</body>
+</html>
